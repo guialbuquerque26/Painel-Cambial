@@ -1,0 +1,571 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar with Glassmorphism */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 32px;
+  height: 72px;
+  background-color: rgba(18, 18, 18, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: -0.5px;
+}
+
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #FFF 0%, #A1A1AA 100%);
+  color: #000;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 18px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-link {
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.2s;
+  position: relative;
+  padding: 8px 0;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--text-primary);
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-primary);
+  border-radius: 2px;
+}
+
+/* Ticker Bar */
+.ticker-bar {
+  display: flex;
+  gap: 40px;
+  padding: 12px 32px;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.ticker-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+  font-family: 'JetBrains Mono', monospace; /* or fallback */
+}
+
+.ticker-pair {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.ticker-price {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.text-up {
+  color: var(--accent-up);
+}
+
+.text-down {
+  color: var(--accent-down);
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.market-header {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* Search Bar */
+.search-container {
+  display: flex;
+  align-items: center;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  gap: 12px;
+  width: 320px;
+  transition: all 0.2s;
+}
+
+.search-container:focus-within {
+  border-color: var(--text-muted);
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.05);
+}
+
+.search-input {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Table styling */
+.market-table-container {
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.market-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.market-table th {
+  text-align: left;
+  padding: 16px 24px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+}
+
+.market-table th:last-child {
+  text-align: right;
+}
+
+.market-table td {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: var(--bg-primary);
+}
+
+.market-table tr:hover td {
+  background-color: var(--bg-secondary);
+}
+
+.market-table tr.row-expanded td {
+  background-color: var(--bg-secondary);
+  border-bottom: none;
+}
+
+.market-table td:last-child {
+  text-align: right;
+}
+
+/* Data Cells */
+.pair-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.coin-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+}
+
+.pair-name {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.pair-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.price-col {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.change-col {
+  font-weight: 600;
+}
+
+.vol-col {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accordion Styles */
+.accordion-row td {
+  padding: 0;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-secondary) !important;
+}
+
+.accordion-content {
+  padding: 32px 24px;
+  border-bottom-left-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
+  box-shadow: inset 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* KPI Cards in Accordion */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.kpi-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kpi-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.kpi-val {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Trade View Styles */
+.trade-view-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px 0;
+}
+
+.trade-panel {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  width: 440px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.trade-pair-selector {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.pair-select {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 18px;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+}
+
+.pair-select:focus {
+  border-color: var(--text-muted);
+}
+
+.trade-price {
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.trade-price span {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 4px;
+}
+
+.trade-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.trade-input {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.trade-input:focus {
+  border-color: var(--text-muted);
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.05);
+}
+
+.trade-input.disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.total-group {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.total-group span {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.trade-buttons {
+  display: flex;
+  gap: 16px;
+}
+
+.trade-buttons button {
+  flex: 1;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+  transition: transform 0.1s, opacity 0.2s;
+}
+
+.trade-buttons button:hover {
+  opacity: 0.9;
+}
+
+.trade-buttons button:active {
+  transform: scale(0.98);
+}
+
+.btn-buy {
+  background-color: var(--accent-up);
+}
+
+.btn-sell {
+  background-color: var(--accent-down);
+}
+
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Remover Logo do TradingView */
+#tv-attr-logo {
+  display: none !important;
+}
+
+/* Swap Styles */
+.swap-box {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.swap-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.swap-input-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.swap-input {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 700;
+  outline: none;
+  width: 100%;
+}
+
+.swap-input.disabled {
+  color: var(--text-primary);
+}
+
+.swap-select {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  min-width: 100px;
+}
+
+.swap-divider {
+  display: flex;
+  justify-content: center;
+  margin: -10px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.swap-invert-btn {
+  background: var(--bg-secondary);
+  border: 4px solid var(--bg-primary); /* to blend with trade-panel bg */
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.swap-invert-btn:hover {
+  transform: rotate(180deg);
+  background: var(--bg-tertiary);
+}
+
+.swap-rate-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 0 8px;
+  margin-top: 8px;
+}
+
+.swap-submit-btn {
+  background: var(--accent-action);
+  color: #000;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  margin-top: 16px;
+  transition: opacity 0.2s;
+}
+
+.swap-submit-btn:disabled {
+  background: var(--bg-tertiary);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.swap-submit-btn:not(:disabled):hover {
+  opacity: 0.9;
+}
